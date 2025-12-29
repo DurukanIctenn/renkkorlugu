@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Renk Körlüğü Testi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page" aria-live="polite">
+    <header class="hero">
+      <p class="eyebrow">20 soruluk Ishihara tarzında mini test</p>
+      <h1>Renk Körlüğü Tarama</h1>
+      <p class="lede">Her soruda görseldeki sayıyı seçin. Bu araç tıbbi tanı yerine geçmez; sadece hızlı bir tarama sağlar.</p>
+    </header>
+
+    <section class="card" id="start-card">
+      <div class="card__body">
+        <h2>Başlamaya hazır mısınız?</h2>
+        <ul class="list">
+          <li>20 soru, yaklaşık 3-4 dakika.</li>
+          <li>Parlaklığı ve ekranı rahat düzeyde tutun.</li>
+          <li>Yanlış cevaplar renk görüsü kusuru olasılığını gösterir.</li>
+        </ul>
+        <button class="button" id="start-btn" type="button">Teste başla</button>
+      </div>
+    </section>
+
+    <section class="card is-hidden" id="test-card" aria-live="polite">
+      <div class="progress" aria-label="Ilerleme cubugu">
+        <div class="progress__fill" id="progress-fill"></div>
+      </div>
+      <div class="card__body">
+        <div class="plate-wrap">
+          <img id="plate" src="" alt="Renkli sayi plasi" loading="lazy" />
+        </div>
+        <div class="question">
+          <p class="question__meta" id="question-meta"></p>
+          <p class="question__text" id="question-text"></p>
+          <form id="options-form" class="options" aria-label="Cevap secenekleri"></form>
+        </div>
+        <div class="actions">
+          <button class="button ghost" id="skip-btn" type="button">Boş bırak</button>
+          <button class="button" id="next-btn" type="button">Sonraki soru</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card is-hidden" id="result-card" aria-live="polite">
+      <div class="card__body">
+        <p class="eyebrow">Sonucunuz</p>
+        <h2 id="result-title"></h2>
+        <p id="result-summary" class="lede"></p>
+        <div class="metrics">
+          <div class="metric"><span id="score"></span><small>Doğru</small></div>
+          <div class="metric"><span id="accuracy"></span><small>Doğru oranı</small></div>
+          <div class="metric"><span id="elapsed"></span><small>Süre</small></div>
+        </div>
+        <div class="next-steps" id="next-steps"></div>
+        <div class="actions">
+          <button class="button" id="restart-btn" type="button">Başa dön</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

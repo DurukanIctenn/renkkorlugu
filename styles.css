@@ -1,0 +1,258 @@
+:root {
+  --bg: #0b1221;
+  --panel: #0f172a;
+  --muted: #8aa1c1;
+  --text: #e7efff;
+  --accent: #f97316;
+  --accent-2: #22c55e;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+  --transition: 180ms ease;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Fira Sans", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.2), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(34, 197, 94, 0.18), transparent 35%),
+    linear-gradient(135deg, #0b1221, #0c1325 60%, #0b1221 100%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 20px 48px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero {
+  display: grid;
+  gap: 8px;
+  padding: 4px 4px 8px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  margin: 0;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card__body {
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #0b0b0b;
+  font-weight: 700;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.3);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px rgba(239, 68, 68, 0.35);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button.ghost {
+  background: transparent;
+  border-color: var(--stroke);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.progress__fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #22c55e, #f97316);
+  transition: width 220ms ease;
+}
+
+.plate-wrap {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.plate-wrap img {
+  width: min(360px, 100%);
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: #0b0f1c;
+}
+
+.question {
+  display: grid;
+  gap: 6px;
+}
+
+.question__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.question__text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.option:hover {
+  border-color: rgba(249, 115, 22, 0.5);
+  background: rgba(249, 115, 22, 0.07);
+  transform: translateY(-1px);
+}
+
+.option input {
+  accent-color: #f97316;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.metric span {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.metric small {
+  color: var(--muted);
+}
+
+.next-steps {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.is-hidden {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 20px 16px 40px;
+  }
+
+  .card__body {
+    padding: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
